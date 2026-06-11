@@ -3,138 +3,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VedicFresh India - Enterprise Supply Portal</title>
+    <title>VedicFresh - Enterprise OS</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="promo-banner">🎉 Corporate Promotion: Apply live operational key <strong class="pulse-text">FRESH10</strong> for 10% off entire manifest value!</div>
 
     <header>
-        <div class="logo">☘️ VedicFresh <span class="portal-badge">ENTERPRISE OS</span></div>
-        
-        <nav class="nav-tabs">
-            <button class="tab-link active" onclick="switchView('marketplace')">🛒 Live Storefront</button>
-            <button class="tab-link" onclick="switchView('analytics')">📊 Sourcing Metrics</button>
-            <button class="tab-link" onclick="switchView('b2b')">🏢 Institutional Sales</button>
-        </nav>
-
-        <div class="header-actions">
-            <div class="search-box">
-                <input type="text" id="global-search" placeholder="Search premium items..." oninput="handleSearch()">
-            </div>
-            <div class="cart-trigger" onclick="toggleCart()">
-                <span>💼</span>
-                <span class="label">Manifest Details</span>
-                <span id="cart-count" class="badge">0</span>
-            </div>
+        <div class="logo">🍀 VedicFresh <span class="os-badge">ENTERPRISE OS</span></div>
+        <div class="nav-links">
+            <span class="active-nav">🛒 Live Storefront</span>
+            <span>📊 Sourcing Metrics</span>
+            <span>🏢 Institutional Sales</span>
+        </div>
+        <div class="cart-box">
+            🛒 Cart (<span id="cart-count">0</span>)
         </div>
     </header>
 
-    <main>
-        <section id="view-marketplace" class="spa-view active">
-            <div class="category-filters">
-                <button class="cat-btn active" id="cat-all" onclick="filterCategory('all')">All Stock</button>
-                <button class="cat-btn" id="cat-Oils" onclick="filterCategory('Oils')">Cold-Pressed Oils</button>
-                <button class="cat-btn" id="cat-Ghee" onclick="filterCategory('Ghee')">Pure Ghee & Honey</button>
-                <button class="cat-btn" id="cat-Spices" onclick="filterCategory('Spices')">Native Masalas & Spices</button>
-                <button class="cat-btn" id="cat-DryFruits" onclick="filterCategory('DryFruits')">Dry Fruits</button>
-                <button class="cat-btn" id="cat-Vegetables" onclick="filterCategory('Vegetables')">Farm Vegetables</button>
-                <button class="cat-btn" id="cat-Fruits" onclick="filterCategory('Fruits')">Fresh Fruits</button>
-                <button class="cat-btn" id="cat-Curries" onclick="filterCategory('Curries')">Authentic Curries</button>
-            </div>
-            <div class="product-grid" id="market-grid-container"></div>
-        </section>
-
-        <section id="view-analytics" class="spa-view">
-            <div class="analytics-header">
-                <h2>Live Fleet Logistics & Sourcing Infrastructure</h2>
-                <p>Monitored warehouse nodes representing ongoing farm output pipelines and distribution speeds.</p>
-            </div>
-            <div class="metrics-row">
-                <div class="metric-card">
-                    <h3>Monitored Storage Hubs</h3>
-                    <div class="num">04</div>
-                    <p>Zonal Deep Cold Storage Nodes</p>
-                </div>
-                <div class="metric-card">
-                    <h3>Purity Index Match</h3>
-                    <div class="num" style="color: #2f855a;">99.8%</div>
-                    <p>100% Certified Chemical Free</p>
-                </div>
-                <div class="metric-card">
-                    <h3>Live Transit Fleet</h3>
-                    <div class="num" id="live-trucks-counter">14</div>
-                    <p>Active Trucks En-route</p>
-                </div>
-            </div>
-            <div class="chart-mockup">
-                <h3>Regional Warehouse Capacity Load Allocation</h3>
-                <div class="bar-chart">
-                    <div class="bar-container"><div class="bar" style="height: 72%;"></div><span class="label">Hyderabad Hub (72%)</span></div>
-                    <div class="bar-container"><div class="bar" style="height: 48%;"></div><span class="label">Bengaluru Hub (48%)</span></div>
-                    <div class="bar-container"><div class="bar" style="height: 91%;"></div><span class="label">Chennai Hub (91%)</span></div>
-                    <div class="bar-container"><div class="bar" style="height: 60%;"></div><span class="label">Vizag Hub (60%)</span></div>
-                </div>
-            </div>
-        </section>
-
-        <section id="view-b2b" class="spa-view">
-            <div class="b2b-hero">
-                <h2>Wholesale Procurement & Commercial Supply Matrices</h2>
-                <p>Optimized scale brackets engineered for high-volume commercial purchasers, hotels, and hypermarkets.</p>
-            </div>
-            <div class="b2b-grid">
-                <div class="tier-card">
-                    <div class="tier-badge">Tier 1 Scale</div>
-                    <h3>Local Retail Merchant</h3>
-                    <div class="discount">5% Flat Off</div>
-                    <p>MOQ: <strong>Minimum ₹15,000</strong></p>
-                    <ul>
-                        <li>✓ Standard regional transport access</li>
-                        <li>✓ 14-day formal line credit windows</li>
-                    </ul>
-                </div>
-                <div class="tier-card featured">
-                    <div class="tier-badge fast">Tier 2 Enterprise</div>
-                    <h3>National Bulk Distributor</h3>
-                    <div class="discount">15% Bulk Off</div>
-                    <p>MOQ: <strong>Minimum ₹60,000</strong></p>
-                    <ul>
-                        <li>✓ Priority climate-controlled logistics fleet routing</li>
-                        <li>✓ Assigned Corporate Supply Analyst</li>
-                        <li>✓ Tailored multi-kilogram bag packaging options</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <div class="cart-drawer" id="cart-drawer">
-        <div class="drawer-header">
-            <div>
-                <h2>Procurement Manifest</h2>
-                <p id="manifest-sub">Real-time breakdown of pipeline order assets</p>
-            </div>
-            <button class="close-drawer-btn" onclick="toggleCart()">✕</button>
-        </div>
-        <div class="drawer-body" id="drawer-items-wrapper"></div>
-        <div class="drawer-footer">
-            <div class="coupon-section">
-                <input type="text" id="coupon-input" placeholder="Enter coupon (FRESH10)">
-                <button onclick="applyDiscountToken()">Apply</button>
-            </div>
-            <div id="coupon-alert-msg"></div>
-
-            <div class="price-summary">
-                <div class="summary-row"><span>Gross Subtotal:</span><span id="price-gross">₹0</span></div>
-                <div class="summary-row text-discount"><span>Promo Discount (10%):</span><span id="price-discount">-₹0</span></div>
-                <div class="summary-row"><span>GST/Levy (5% Grocery Split):</span><span id="price-tax">₹0</span></div>
-                <div class="summary-row"><span>Logistics Shipping Fee:</span><span id="price-shipping">₹0</span></div>
-                <div class="summary-row total-row"><span>Net Invoice Amount:</span><span id="price-net">₹0</span></div>
-            </div>
-            <button class="dispatch-btn" onclick="executeSecureCheckout()">Authorize Corporate Logistics Dispatch</button>
-        </div>
+    <div class="promo-banner">
+        📢 Corporate Promotion: Apply live operational key <strong class="highlight">FRESH10</strong> for 10% off entire manifest value!
     </div>
+
+    <main>
+        <div class="filters">
+            <button class="filter-btn active" id="cat-all" onclick="filterProducts('all')">All Stock</button>
+            <button class="filter-btn" id="cat-OILS" onclick="filterProducts('OILS')">Cold-Pressed Oils</button>
+            <button class="filter-btn" id="cat-GHEE" onclick="filterProducts('GHEE')">Pure Ghee & Honey</button>
+            <button class="filter-btn" id="cat-SPICES" onclick="filterProducts('SPICES')">Native Masalas & Spices</button>
+            <button class="filter-btn" id="cat-DRYFRUITS" onclick="filterProducts('DRYFRUITS')">Dry Fruits</button>
+            <button class="filter-btn" id="cat-VEGETABLES" onclick="filterProducts('VEGETABLES')">Farm Vegetables</button>
+            <button class="filter-btn" id="cat-FRUITS" onclick="filterProducts('FRUITS')">Fresh Fruits</button>
+            <button class="filter-btn" id="cat-CURRIES" onclick="filterProducts('CURRIES')">Authentic Curries</button>
+        </div>
+
+        <div class="product-grid" id="product-container"></div>
+    </main>
 
     <footer>
         <p>© 2026 VedicFresh India Logistics Dashboard • Production Optimization Node Ready</p>
